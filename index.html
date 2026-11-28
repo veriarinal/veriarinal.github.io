@@ -28,9 +28,9 @@
         <a href="about.html" data-i18n="nav_about">Profil</a>
         <a href="research.html" data-i18n="nav_research">Penelitian</a>
         <a href="publications.html" data-i18n="nav_publications">Publikasi</a>
-        <a href="buku.html" data-i18n="nav_book">Buku</a>
+        <a href="buku.html" data-label-id="Buku" data-label-en="Books">Buku</a>
         <a href="teaching.html" data-i18n="nav_teaching">Pengajaran</a>
-        <a href="pengabdian.html">Pengabdian</a>
+        <a href="pengabdian.html" data-label-id="Pengabdian" data-label-en="Community Service">Pengabdian</a>
         <a href="contact.html" data-i18n="nav_contact">Kontak</a>
         <button class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
       </div>
@@ -98,5 +98,21 @@
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year">2026</span> Veri Arinal. <span data-i18n="footer_rights">Hak cipta dilindungi.</span></span><span data-i18n="footer_note">Academic Portfolio · Built with GitHub Pages</span></div></footer>
+  <script>
+    // Label menu Buku dan Pengabdian mengikuti tombol bahasa
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.querySelector('.lang-toggle');
+      if (!toggle) return;
+      function update() {
+        var en = document.documentElement.lang.indexOf('en') === 0 || toggle.textContent.trim() === 'ID';
+        document.querySelectorAll('[data-label-en]').forEach(function (a) {
+          a.textContent = en ? a.dataset.labelEn : a.dataset.labelId;
+        });
+      }
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      new MutationObserver(update).observe(toggle, { childList: true, characterData: true, subtree: true });
+      update();
+    });
+  </script>
 </body>
 </html>
